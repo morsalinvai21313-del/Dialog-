@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Studio Palette (iOS-inspired Midnight Slate & Frosted Glass) -->
+    <color name="studio_bg_dark">#090D16</color>
+    <color name="studio_surface_dark">#131A2A</color>
+    <color name="studio_surface_elevated_dark">#1A2338</color>
+    <color name="studio_glass_dark">#CC161F33</color>
+    <color name="studio_border_dark">#2A3754</color>
+    <color name="studio_text_primary_dark">#F8FAFC</color>
+    <color name="studio_text_secondary_dark">#94A3B8</color>
+
+    <!-- Light Studio Palette (iOS-inspired Crisp Frost) -->
+    <color name="studio_bg_light">#F2F4F8</color>
+    <color name="studio_surface_light">#FFFFFF</color>
+    <color name="studio_surface_elevated_light">#F8FAFC</color>
+    <color name="studio_glass_light">#E6FFFFFF</color>
+    <color name="studio_border_light">#DCE3EF</color>
+    <color name="studio_text_primary_light">#0F172A</color>
+    <color name="studio_text_secondary_light">#64748B</color>
+
+    <!-- Brand & Accent Tokens -->
+    <color name="accent_blue">#0A84FF</color>
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_indigo">#6366F1</color>
+    <color name="accent_emerald">#30D158</color>
+    <color name="accent_amber">#FF9F0A</color>
+    <color name="accent_rose">#FF453A</color>
+    <color name="accent_purple">#BF5AF2</color>
+
+    <!-- Utility Colors -->
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="scrim_dark">#99000000</color>
+    <color name="code_bg">#0B101B</color>
+    <color name="code_text">#E2E8F0</color>
+</resources>

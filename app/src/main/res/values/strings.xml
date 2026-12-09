@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dialoge Makare</string>
+    <string name="home_subtitle">16 Modular Dialog Designers &amp; Smali Exporters</string>
+    <string name="home_saved_drafts">Drafts</string>
+    <string name="home_toggle_theme">Toggle Dark or Light Theme</string>
+
+    <!-- Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_preview">Test</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_export">Export</string>
+    <string name="action_download">Download</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+
+    <!-- Editor -->
+    <string name="editor_live_preview">LIVE PREVIEW</string>
+    <string name="editor_state_normal">Normal</string>
+    <string name="editor_state_pressed">Pressed</string>
+
+    <!-- Export -->
+    <string name="export_download_zip">Build &amp; Save ZIP</string>
+    <string name="export_target_package_hint">com.target.app</string>
+    <string name="export_class_name_hint">CustomAlertDialog</string>
+    <string name="export_resource_prefix_hint">dm_custom_</string>
+</resources>

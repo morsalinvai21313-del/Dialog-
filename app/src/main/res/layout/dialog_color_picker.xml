@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/cp_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="@drawable/bg_studio_card">
+
+        <TextView
+            android:id="@+id/cp_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Select Color"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFF8FAFC" />
+
+        <TextView
+            android:id="@+id/cp_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="2dp"
+            android:text="Component Color"
+            android:textSize="12sp"
+            android:textColor="#FF94A3B8" />
+
+        <!-- Live Circular Swatch Preview -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="10dp">
+
+            <View
+                android:id="@+id/cp_preview_circle"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+        <!-- Optional Gradient Panel -->
+        <LinearLayout
+            android:id="@+id/cp_gradient_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_input_field"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/cp_gradient_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Gradient Mode"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFF8FAFC" />
+
+                <Switch
+                    android:id="@+id/cp_switch_gradient"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cp_gradient_controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <Button
+                        android:id="@+id/cp_btn_stop_start"
+                        style="@style/StudioPillButton"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:minHeight="36dp"
+                        android:layout_weight="1"
+                        android:text="Start Color"
+                        android:textSize="12sp"
+                        android:textColor="@color/white" />
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="wrap_content" />
+
+                    <Button
+                        android:id="@+id/cp_btn_stop_end"
+                        style="@style/StudioPillButton"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:minHeight="36dp"
+                        android:layout_weight="1"
+                        android:text="End Color"
+                        android:textSize="12sp"
+                        android:textColor="@color/white" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/cp_angle_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Direction: 135°"
+                    android:textSize="12sp"
+                    android:textColor="#FFCBD5E1" />
+
+                <SeekBar
+                    android:id="@+id/cp_seek_angle"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="7" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Alpha Slider Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/cp_label_alpha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Alpha"
+                android:textSize="13sp"
+                android:textColor="#FFCBD5E1" />
+            <TextView
+                android:id="@+id/cp_val_alpha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="255"
+                android:textSize="12sp"
+                android:textColor="#FF94A3B8" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+            <Button
+                android:id="@+id/cp_minus_alpha"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="−"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+            <SeekBar
+                android:id="@+id/cp_seek_alpha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="255" />
+            <Button
+                android:id="@+id/cp_plus_alpha"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="+"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+        </LinearLayout>
+
+        <!-- Red Slider Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/cp_label_red"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Red"
+                android:textSize="13sp"
+                android:textColor="#FFCBD5E1" />
+            <TextView
+                android:id="@+id/cp_val_red"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10"
+                android:textSize="12sp"
+                android:textColor="#FF94A3B8" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+            <Button
+                android:id="@+id/cp_minus_red"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="−"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+            <SeekBar
+                android:id="@+id/cp_seek_red"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="255" />
+            <Button
+                android:id="@+id/cp_plus_red"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="+"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+        </LinearLayout>
+
+        <!-- Green Slider Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/cp_label_green"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Green"
+                android:textSize="13sp"
+                android:textColor="#FFCBD5E1" />
+            <TextView
+                android:id="@+id/cp_val_green"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="132"
+                android:textSize="12sp"
+                android:textColor="#FF94A3B8" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+            <Button
+                android:id="@+id/cp_minus_green"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="−"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+            <SeekBar
+                android:id="@+id/cp_seek_green"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="255" />
+            <Button
+                android:id="@+id/cp_plus_green"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="+"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+        </LinearLayout>
+
+        <!-- Blue Slider Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/cp_label_blue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Blue"
+                android:textSize="13sp"
+                android:textColor="#FFCBD5E1" />
+            <TextView
+                android:id="@+id/cp_val_blue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="255"
+                android:textSize="12sp"
+                android:textColor="#FF94A3B8" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+            <Button
+                android:id="@+id/cp_minus_blue"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="−"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+            <SeekBar
+                android:id="@+id/cp_seek_blue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="255" />
+            <Button
+                android:id="@+id/cp_plus_blue"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:text="+"
+                android:textSize="20sp"
+                android:textColor="#FFE2E8F0" />
+        </LinearLayout>
+
+        <!-- HEX Input & Save Custom Color -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <EditText
+                android:id="@+id/cp_et_hex"
+                style="@style/StudioInput"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:hint="#FF0A84FF"
+                android:singleLine="true"
+                android:textColor="#FFF8FAFC"
+                android:textSize="13sp" />
+
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/cp_btn_save_custom"
+                style="@style/StudioPillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:minHeight="42dp"
+                android:background="@drawable/bg_pill_secondary"
+                android:text="+ Save"
+                android:textSize="12sp"
+                android:textColor="#FF38BDF8" />
+        </LinearLayout>
+
+        <!-- Presets & Saved Custom Colors -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="8dp">
+            <LinearLayout
+                android:id="@+id/cp_presets_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:id="@+id/cp_custom_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="14dp"
+            android:visibility="gone">
+            <LinearLayout
+                android:id="@+id/cp_custom_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- Bottom Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/cp_btn_cancel"
+                style="@style/StudioPillButton"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="0.8"
+                android:background="@drawable/bg_pill_secondary"
+                android:text="Cancel"
+                android:textColor="#FFCBD5E1" />
+
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/cp_btn_set_color"
+                style="@style/StudioPillButton"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1.3"
+                android:background="@drawable/bg_pill_primary"
+                android:text="Set Color"
+                android:textColor="@color/white" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

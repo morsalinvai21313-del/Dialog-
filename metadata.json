@@ -1,0 +1,6 @@
+{
+  "name": "Dialoge Makare",
+  "description": "Visual Android Dialog Designer and Smali/XML Dialog Export Studio for creating customizable native dialogs and APKTool-ready integration bundles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
